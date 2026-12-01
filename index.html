@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>2004 | عالم الشباب • تسوّق وبيع</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo, Inter & Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+    <!-- Three.js for 3D Geometric Backdrop -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Leaflet CSS & JS for Interactive Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <style>
+        :root {
+            --bg-indigo-deep: #0f0a24;
+            --bg-indigo-mid: #1d1145;
+            --accent-pink: #ec4899;
+            --accent-violet: #8b5cf6;
+            --accent-cyan: #22d3ee;
+            --accent-amber: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            background: linear-gradient(155deg, #0f0a24 0%, #1d1145 48%, #130c2e 100%);
+            color: #ffffff;
+            font-family: 'Cairo', 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Vibrant Purple / Cyan / Magenta Aurora Animated Backdrop */
+        #creative-backdrop {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(139, 92, 246, 0.36), transparent 46%),
+                radial-gradient(circle at 82% 24%, rgba(34, 211, 238, 0.28), transparent 44%),
+                radial-gradient(circle at 52% 68%, rgba(236, 72, 153, 0.26), transparent 50%),
+                radial-gradient(circle at 22% 85%, rgba(245, 158, 11, 0.16), transparent 45%),
+                linear-gradient(160deg, #0f0a24 0%, #1d1145 52%, #120b2c 100%);
+        }
+
+        .aurora-ribbon {
+            position: absolute;
+            width: 145vw;
+            height: 60vh;
+            left: -22vw;
+            top: -10vh;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.42;
+            background: conic-gradient(
+                from 125deg at 50% 50%,
+                rgba(139, 92, 246, 0.55),
+                rgba(34, 211, 238, 0.45),
+                rgba(236, 72, 153, 0.5),
+                rgba(245, 158, 11, 0.3),
+                rgba(139, 92, 246, 0.55)
+            );
+            animation: auroraDrift 18s ease-in-out infinite alternate;
+        }
+
+        .aurora-ribbon-secondary {
+            top: auto;
+            bottom: -14vh;
+            left: -18vw;
+            height: 55vh;
+            opacity: 0.34;
+            filter: blur(85px);
+            animation-duration: 24s;
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes auroraDrift {
+            0% { transform: translate3d(-2%, -2%, 0) rotate(-3deg) scale(1); }
+            50% { transform: translate3d(3%, 2%, 0) rotate(3deg) scale(1.06); }
+            100% { transform: translate3d(-1%, 3%, 0) rotate(-1deg) scale(1.02); }
+        }
+
+        /* Subtle Twinkling Ambient Starlight Particles */
+        .aurora-stars {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(1.5px 1.5px at 10% 15%, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 22% 45%, rgba(186, 230, 253, 0.7), transparent),
+                radial-gradient(1.8px 1.8px at 35% 20%, rgba(255, 255, 255, 0.85), transparent),
+                radial-gradient(1.2px 1.2px at 48% 65%, rgba(253, 230, 138, 0.65), transparent),
+                radial-gradient(1.6px 1.6px at 62% 14%, rgba(224, 242, 254, 0.8), transparent),
+                radial-gradient(1.2px 1.2px at 74% 52%, rgba(255, 255, 255, 0.75), transparent),
+                radial-gradient(1.8px 1.8px at 86% 28%, rgba(165, 243, 252, 0.85), transparent),
+                radial-gradient(1.4px 1.4px at 92% 76%, rgba(245, 208, 254, 0.75), transparent);
+            background-size: 380px 380px;
+            animation: twinkleSoft 4.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkleSoft {
+            0% { opacity: 0.45; }
+            100% { opacity: 0.9; }
+        }
+
+        .ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(55px);
+            pointer-events: none;
+            animation: orbFloat var(--orb-dur, 14s) ease-in-out infinite alternate;
+        }
+
+        .ambient-orb.orb-purple {
+            width: clamp(11rem, 28vw, 22rem);
+            height: clamp(11rem, 28vw, 22rem);
+            top: 14%;
+            inset-inline-start: 8%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.45), rgba(139, 92, 246, 0) 70%);
+            --orb-dur: 15s;
+        }
+
+        .ambient-orb.orb-cyan {
+            width: clamp(10rem, 26vw, 20rem);
+            height: clamp(10rem, 26vw, 20rem);
+            top: 20%;
+            inset-inline-end: 8%;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.38), rgba(34, 211, 238, 0) 70%);
+            --orb-dur: 13s;
+        }
+
+        .ambient-orb.orb-magenta {
+            width: clamp(10rem, 25vw, 19rem);
+            height: clamp(10rem, 25vw, 19rem);
+            bottom: 14%;
+            inset-inline-start: 28%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.35), rgba(236, 72, 153, 0) 70%);
+            --orb-dur: 16s;
+        }
+
+        .ambient-orb.orb-amber {
+            width: clamp(8rem, 20vw, 15rem);
+            height: clamp(8rem, 20vw, 15rem);
+            bottom: 24%;
+            inset-inline-end: 24%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.25), rgba(245, 158, 11, 0) 70%);
+            --orb-dur: 17s;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate3d(0, 0, 0) scale(0.95); }
+            100% { transform: translate3d(18px, -22px, 0) scale(1.08); }
+        }
+
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Translucent Aurora Glassmorphism */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(139, 92, 246, 0.08) 100%);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-top-color: rgba(255, 255, 255, 0.38);
+            box-shadow:
+                0 16px 42px rgba(10, 6, 30, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        .glass-pill {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+            backdrop-filter: blur(18px) saturate(175%);
+            -webkit-backdrop-filter: blur(18px) saturate(175%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-top-color: rgba(255, 255, 255, 0.36);
+            box-shadow:
+                0 6px 18px rgba(10, 6, 30, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            transition: all 0.22s ease;
+        }
+
+        .glass-pill:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+            border-color: rgba(255, 255, 255, 0.42);
+            transform: translateY(-1px);
+        }
+
+        /* Morphing 2004 Glassmorphic Badge (Circle -> Rounded Square -> Hexagon) */
+        .brand-2004-badge {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(139, 92, 246, 0.18) 48%, rgba(34, 211, 238, 0.18) 100%);
+            backdrop-filter: blur(20px) saturate(190%);
+            -webkit-backdrop-filter: blur(20px) saturate(190%);
+            border: 1.5px solid rgba(165, 243, 252, 0.6);
+            box-shadow:
+                0 0 28px rgba(34, 211, 238, 0.34),
+                0 0 46px rgba(139, 92, 246, 0.32),
+                inset 0 1px 2px rgba(255, 255, 255, 0.55);
+            animation: morphShape 9s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .brand-2004-header {
+            width: 52px;
+            height: 44px;
+        }
+
+        .brand-2004-hero {
+            width: 158px;
+            height: 118px;
+        }
+
+        @media (min-width: 640px) {
+            .brand-2004-hero {
+                width: 184px;
+                height: 134px;
+            }
+        }
+
+        .brand-2004-text {
+            font-family: 'Orbitron', 'Inter', sans-serif;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            text-shadow:
+                0 2px 14px rgba(34, 211, 238, 0.55),
+                0 0 24px rgba(168, 85, 247, 0.5);
+            user-select: none;
+        }
+
+        @keyframes morphShape {
+            0%, 100% {
+                border-radius: 9999px;
+                clip-path: inset(0% round 9999px);
+                transform: scale(1);
+            }
+            33% {
+                border-radius: 22px;
+                clip-path: inset(0% round 22px);
+                transform: scale(1.03);
+            }
+            66% {
+                border-radius: 12px;
+                clip-path: polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%);
+                transform: scale(1.05);
+            }
+        }
+
+        /* Vibrant Pink-Magenta CTA Button */
+        .btn-magenta {
+            background: linear-gradient(135deg, #ec4899 0%, #d946ef 55%, #db2777 100%);
+            box-shadow: 0 8px 26px rgba(236, 72, 153, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-magenta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(236, 72, 153, 0.65);
+            filter: brightness(1.06);
+        }
+
+        .btn-magenta:active {
+            transform: scale(0.97);
+        }
+
+        /* Scrollbar hiding for horizontal category strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .cat-card {
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-top-color: rgba(255, 255, 255, 0.42);
+            box-shadow: 0 10px 26px rgba(10, 6, 30, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+        .cat-card:hover {
+            transform: translateY(-4px);
+        }
+        .cat-card.active {
+            border: 2px solid #ffffff !important;
+            box-shadow: 0 10px 28px rgba(34, 211, 238, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .product-card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-top-color: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 10px 28px rgba(10, 6, 30, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 16px 36px rgba(139, 92, 246, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+        }
+
+        .leaflet-container {
+            border-radius: 1rem;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Vibrant Purple / Cyan / Magenta Aurora Animated Backdrop -->
+    <div id="creative-backdrop" aria-hidden="true">
+        <div class="aurora-ribbon"></div>
+        <div class="aurora-ribbon aurora-ribbon-secondary"></div>
+        <div class="aurora-stars"></div>
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-cyan"></div>
+        <div class="ambient-orb orb-magenta"></div>
+        <div class="ambient-orb orb-amber"></div>
+    </div>
+
+    <!-- Three.js 3D Geometric Backdrop Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Main App Container -->
+    <div class="relative z-10 min-h-screen flex flex-col pb-16">
+
+        <!-- Store Announcement Banner (Editable by Owner) -->
+        <div id="announcement-bar" class="hidden bg-gradient-to-r from-violet-600/80 via-pink-500/80 to-cyan-500/80 backdrop-blur-md text-white text-center text-xs font-extrabold py-1.5 px-3 border-b border-white/20">
+            <span id="announcement-text"></span>
+        </div>
+
+        <!-- Top Glassmorphic Header -->
+        <header class="sticky top-0 z-30 px-3 sm:px-6 pt-2.5 pb-2 bg-[#140d33]/55 backdrop-blur-2xl border-b border-white/20 shadow-[0_10px_34px_rgba(10,6,30,0.45)]">
+            <div class="max-w-6xl mx-auto flex flex-col gap-2">
+                <!-- Primary Header Row -->
+                <div class="flex items-center justify-between gap-1.5 sm:gap-2">
+                    <!-- Brand 2004 Morphing Badge -->
+                    <button onclick="selectCategory('all')" class="flex items-center gap-2 shrink-0 cursor-pointer group" title="2004">
+                        <div class="brand-2004-badge brand-2004-header">
+                            <span class="brand-2004-text text-xs sm:text-sm">2004</span>
+                        </div>
+                    </button>
+
+                    <!-- Action Icons Cluster -->
+                    <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
+                        <!-- Online Users Pill -->
+                        <button onclick="openOwnerOrOnline()" class="glass-pill h-9 sm:h-10 px-2.5 sm:px-3 rounded-full flex items-center gap-1.5 text-xs font-bold shrink-0 cursor-pointer" title="المتصلون الآن">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+                            <span id="online-count-badge">3</span>
+                        </button>
+
+                        <!-- Shopping Cart -->
+                        <button onclick="openModal('cart-modal')" class="glass-pill relative h-9 sm:h-10 px-2.5 sm:px-3 rounded-full flex items-center gap-1.5 text-xs font-bold shrink-0 cursor-pointer" title="سلة المشتريات">
+                            <span id="cart-count-badge" class="font-extrabold text-white">0</span>
+                            <span class="text-sm sm:text-base">🛒</span>
+                        </button>
+
+                        <!-- In-App Messages -->
+                        <button onclick="openModal('messages-modal')" class="glass-pill relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer" title="الرسائل">
+                            <span class="text-sm sm:text-base">💬</span>
+                            <span id="msg-unread-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-pink-500 text-[10px] font-black flex items-center justify-center">0</span>
+                        </button>
+
+                        <!-- Map Explorer Button -->
+                        <button onclick="openModal('map-explorer-modal')" class="glass-pill relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer" title="خريطة المنتجات">
+                            <span class="text-sm sm:text-base">🗺️</span>
+                        </button>
+
+                        <!-- Owner Settings -->
+                        <button onclick="openModal('owner-modal')" id="owner-header-btn" class="glass-pill relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer" title="إدارة المالك">
+                            <span class="text-sm sm:text-base">⚙️</span>
+                            <span id="owner-active-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 border border-slate-950"></span>
+                        </button>
+
+                        <!-- My Orders -->
+                        <button onclick="openModal('orders-modal')" class="glass-pill relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer" title="طلباتي">
+                            <span class="text-sm sm:text-base">📦</span>
+                        </button>
+
+                        <!-- Notifications Bell -->
+                        <button onclick="openModal('notifications-modal')" class="glass-pill relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer" title="الإشعارات">
+                            <span class="text-sm sm:text-base">🔔</span>
+                            <span id="notif-unread-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Secondary Sub-Header Bar: Language Selector + User Profile Avatar -->
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 text-[11px] text-slate-200">
+                        <span id="cloud-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                            <span data-i18n="syncReady">متصل بالسحابة</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Language Switcher -->
+                        <div class="glass-pill rounded-full p-0.5 flex items-center text-xs font-bold">
+                            <button onclick="setLanguage('ar')" data-lang-btn="ar" class="px-2.5 py-1 rounded-full transition cursor-pointer bg-cyan-500/25 text-cyan-300 font-extrabold">العربية</button>
+                            <button onclick="setLanguage('en')" data-lang-btn="en" class="px-2 py-1 rounded-full transition cursor-pointer text-slate-200 hover:text-white">EN</button>
+                            <button onclick="setLanguage('es')" data-lang-btn="es" class="px-2 py-1 rounded-full transition cursor-pointer text-slate-200 hover:text-white">ES</button>
+                        </div>
+
+                        <!-- User Profile Button -->
+                        <button onclick="openModal('profile-modal')" class="glass-pill h-8 pl-2.5 pr-1 rounded-full flex items-center gap-1.5 cursor-pointer border-amber-400/50" title="الملف الشخصي">
+                            <img id="header-avatar" src="https://placehold.co/64x64/f59e0b/0f0a24?text=2004" alt="Avatar" class="w-6 h-6 rounded-full object-cover border border-amber-300">
+                            <span id="header-username" class="text-xs font-extrabold text-amber-300 max-w-[76px] truncate">زائر</span>
+                            <span id="header-verified-icon" class="hidden text-[10px] text-emerald-400" title="حساب موثق">✔</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7 space-y-6">
+
+            <!-- Centered Glassmorphic Hero Card -->
+            <section class="relative flex justify-center">
+                <div class="glass-panel relative w-full max-w-xl rounded-[2rem] px-5 py-7 sm:px-10 sm:py-9 text-center overflow-hidden">
+                    <!-- Internal Soft Aurora Glows -->
+                    <div class="pointer-events-none absolute -top-10 start-8 w-44 h-44 rounded-full bg-violet-500/40 blur-3xl"></div>
+                    <div class="pointer-events-none absolute top-8 end-8 w-40 h-40 rounded-full bg-cyan-400/30 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-10 start-1/3 w-44 h-44 rounded-full bg-pink-500/30 blur-3xl"></div>
+
+                    <div class="relative z-10 flex flex-col items-center gap-4">
+                        <!-- Subtitle -->
+                        <p data-i18n="heroSubtitle" class="text-sm sm:text-base font-extrabold text-cyan-300 tracking-wide">
+                            عالم الشباب • تسوّق وبيع
+                        </p>
+
+                        <!-- Centered Morphing Glassmorphic 2004 Frame -->
+                        <div class="my-1 flex items-center justify-center">
+                            <div class="brand-2004-badge brand-2004-hero">
+                                <span class="brand-2004-text text-3xl sm:text-4xl">2004</span>
+                            </div>
+                        </div>
+
+                        <!-- Tagline -->
+                        <p data-i18n="heroTagline" class="text-xs sm:text-sm text-slate-100/90 max-w-sm leading-relaxed font-semibold">
+                            اعرض منتجاتك واكتشف حاجات جديدة من ناس زيك.
+                        </p>
+
+                        <!-- Primary CTA -->
+                        <button onclick="scrollToProducts()" data-i18n="shopNowBtn" class="btn-magenta mt-1 px-8 py-3 rounded-2xl text-white font-black text-sm sm:text-base cursor-pointer">
+                            تسوّق الآن
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Horizontal Scrollable Category Cards Row -->
+            <section aria-label="الأقسام">
+                <div id="category-cards-row" class="flex items-stretch gap-3 overflow-x-auto no-scrollbar py-2 px-0.5">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- Products Section Header Bar -->
+            <section id="products-anchor" class="space-y-4">
+                <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <h2 id="active-section-title" data-i18n="productsTitle" class="text-lg sm:text-xl font-black text-white">المنتجات</h2>
+                        <span id="total-visible-count" class="px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-bold text-cyan-300">0</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Sort Select -->
+                        <select id="sort-select" onchange="renderMarketplace()" class="glass-pill px-2.5 py-2 rounded-xl text-xs font-bold text-slate-100 bg-[#1c1242]/80 focus:outline-none cursor-pointer">
+                            <option value="newest" data-i18n="sortNewest">الأحدث</option>
+                            <option value="price-asc" data-i18n="sortPriceAsc">السعر: الأقل</option>
+                            <option value="price-desc" data-i18n="sortPriceDesc">السعر: الأعلى</option>
+                        </select>
+
+                        <!-- Desktop Search Input -->
+                        <input id="search-input" type="text" oninput="renderMarketplace()" placeholder="بحث..." data-i18n-placeholder="searchPlaceholder" class="hidden sm:block w-44 md:w-56 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-xs text-white placeholder-slate-300 focus:outline-none focus:border-pink-400">
+
+                        <button onclick="openAddProductModal()" class="btn-magenta px-4 sm:px-5 py-2.5 rounded-xl text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shrink-0 cursor-pointer">
+                            <span>+</span>
+                            <span data-i18n="addProductBtn">أضف منتج</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Search Input -->
+                <div class="sm:hidden">
+                    <input id="search-input-mobile" type="text" oninput="syncSearch(this.value)" placeholder="ابحث عن منتج أو قسم..." class="w-full px-4 py-2.5 rounded-xl glass-panel text-xs text-white placeholder-slate-300 focus:outline-none focus:border-pink-400">
+                </div>
+
+                <!-- Categorized Products Container -->
+                <div id="categorized-sections-container" class="space-y-7">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:end-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm mx-auto sm:mx-0"></div>
+
+    <!-- ==================== MODALS & DRAWERS ==================== -->
+
+    <!-- 1. Add Product Modal -->
+    <div id="add-product-modal" class="hidden fixed inset-0 z-50 bg-[#09051a]/70 backdrop-blur-lg flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 my-auto border border-white/25">
+            <div class="flex items-center justify-between">
+                <h3 data-i18n="addProductTitle" class="text-lg font-black text-white">إضافة منتج جديد</h3>
+                <button onclick="closeModal('add-product-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+            </div>
+
+            <form id="add-product-form" onsubmit="handleAddProduct(event)" class="space-y-3 text-xs sm:text-sm">
+                <div>
+                    <label class="block text-slate-200 font-bold mb-1" data-i18n="prodNameLabel">اسم المنتج</label>
+                    <input id="prod-title" type="text" required placeholder="مثال: سماعة قيمنق لاسلكية" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-pink-400">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-200 font-bold mb-1" data-i18n="prodPriceLabel">السعر ($)</label>
+                        <input id="prod-price" type="number" step="0.01" min="0" required placeholder="45" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-pink-400">
+                    </div>
+                    <div>
+                        <label class="block text-slate-200 font-bold mb-1" data-i18n="prodCatLabel">القسم</label>
+                        <select id="prod-category" class="w-full px-3 py-2.5 rounded-xl bg-[#1b1142] border border-white/20 text-white focus:outline-none focus:border-pink-400">
+                            <!-- Filled dynamically -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-200 font-bold mb-1" data-i18n="prodPhoneLabel">رقم التواصل / واتساب</label>
+                        <input id="prod-phone" type="tel" required placeholder="+96550002004" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-pink-400">
+                    </div>
+                    <div>
+                        <label class="block text-slate-200 font-bold mb-1" data-i18n="prodCityLabel">المدينة / المنطقة</label>
+                        <input id="prod-city" type="text" placeholder="مثال: الكويت" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-pink-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-200 font-bold mb-1" data-i18n="prodImageLabel">صورة المنتج</label>
+                    <input id="prod-image-file" type="file" accept="image/*" onchange="previewProductImage(event)" class="w-full text-xs text-slate-200 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-pink-500/35 file:text-pink-100 file:font-bold cursor-pointer">
+                </div>
+
+                <div id="prod-image-preview-wrap" class="hidden">
+                    <img id="prod-image-preview" src="" alt="Preview" class="w-full h-32 object-cover rounded-2xl border border-white/20">
+                </div>
+
+                <div>
+                    <label class="block text-slate-200 font-bold mb-1" data-i18n="prodDescLabel">وصف المنتج</label>
+                    <textarea id="prod-desc" rows="2" placeholder="اكتب تفاصيل الحالة والمواصفات..." class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-pink-400"></textarea>
+                </div>
+
+                <!-- Map Location Picker -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-slate-200 font-bold" data-i18n="prodMapLabel">موقع التسليم على الخريطة</label>
+                        <button type="button" onclick="useCurrentGPSForProduct()" class="text-[11px] text-cyan-300 hover:underline font-bold cursor-pointer">📍 موقعي الحالي</button>
+                    </div>
+                    <div id="add-product-map" class="w-full h-36 bg-[#130b2e] border border-white/20"></div>
+                    <p id="prod-coords-text" class="text-[11px] text-slate-300">29.3759, 47.9774</p>
+                </div>
+
+                <button type="submit" class="btn-magenta w-full py-3 rounded-2xl text-white font-black text-sm cursor-pointer" data-i18n="publishProductBtn">
+                    نشر المنتج الآن
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Product Details Modal -->
+    <div id="product-details-modal" class="hidden fixed inset-0 z-50 bg-[#09051a]/70 backdrop-blur-lg flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 my-auto border border-white/25">
+            <div class="flex items-center justify-between">
+                <span id="detail-cat-badge" class="px-3 py-1 rounded-full bg-violet-500/35 text-violet-100 text-xs font-extrabold">القسم</span>
+                <button onclick="closeModal('product-details-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+            </div>
+
+            <img id="detail-img" src="" alt="" class="w-full h-52 sm:h-60 object-cover rounded-2xl border border-white/20 bg-[#130b2e]">
+
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h3 id="detail-title" class="text-lg sm:text-xl font-black text-white"></h3>
+                    <p id="detail-seller" class="text-xs text-cyan-300 font-bold mt-0.5"></p>
+                </div>
+                <div id="detail-price" class="px-3.5 py-1.5 rounded-2xl bg-pink-500/25 border border-pink-400/45 text-pink-200 font-black text-base sm:text-lg shrink-0"></div>
+            </div>
+
+            <p id="detail-desc" class="text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
+
+            <!-- Product Map -->
+            <div id="detail-product-map" class="w-full h-36 bg-[#130b2e] border border-white/20"></div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <button id="detail-add-cart-btn" class="btn-magenta col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl text-white font-extrabold text-xs cursor-pointer">🛒 أضف للسلة</button>
+                <a id="detail-call-btn" href="#" class="glass-pill py-2.5 px-3 rounded-xl text-center text-emerald-300 font-extrabold text-xs">📞 اتصال</a>
+                <a id="detail-wa-btn" href="#" target="_blank" rel="noopener" class="glass-pill py-2.5 px-3 rounded-xl text-center text-green-300 font-extrabold text-xs">💬 واتساب</a>
+                <button id="detail-msg-btn" class="glass-pill py-2.5 px-3 rounded-xl text-cyan-300 font-extrabold text-xs cursor-pointer">✉️ مراسلة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Map Explorer Modal -->
+    <div id="map-explorer-modal" class="hidden fixed inset-0 z-50 bg-[#09051a]/70 backdrop-blur-lg flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-2xl rounded-3xl p-5 sm:p-6 space-y-4 my-auto border border-white/25">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">🗺️ مستكشف المنتجات على الخريطة</h3>
+                <button onclick="closeModal('map-explorer-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+            </div>
+            <div id="explorer-map" class="w-full h-80 bg-[#130b2e] border border-white/20"></div>
+        </div>
+    </div>
+
+    <!-- 4. Shopping Cart Drawer / Modal -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-[#09051a]/70 backdrop-blur-lg flex items-center justify-end p-0 sm:p-4">
+        <div class="glass-panel w-full max-w-md h-full sm:h-auto sm:max-h-[90vh] sm:rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4 border border-white/25 overflow-y-auto">
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-black text-white">🛒 سلة المشتريات</h3>
+                    <button onclick="closeModal('cart-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+                </div>
+
+                <div id="cart-items-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="space-y-3 border-t border-white/15 pt-3">
+                <div class="space-y-1.5 text-xs sm:text-sm">
+                    <div class="flex justify-between text-slate-200">
+                        <span>المجموع الفرعي:</span>
+                        <span id="cart-subtotal" class="font-bold text-white">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-slate-200">
+                        <span>التوصيل السريع:</span>
+                        <span class="font-bold text-cyan-300">$3.00</span>
+                    </div>
+                    <div class="flex justify-between text-base font-black text-pink-300 pt-1">
+                        <span>الإجمالي:</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                </div>
+
+                <form onsubmit="handleCheckout(event)" class="space-y-2.5 pt-1">
+                    <input id="checkout-address" type="text" required placeholder="عنوان التوصيل أو المنطقة..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white focus:outline-none focus:border-pink-400">
+                    <input id="checkout-phone" type="tel" required placeholder="رقم الهاتف للتواصل عند التوصيل..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white focus:outline-none focus:border-pink-400">
+                    <button type="submit" class="btn-magenta w-full py-3 rounded-2xl text-white font-black text-sm cursor-pointer">
+                        إتمام الطلب الآن
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. My Orders Modal -->
+    <div id="orders-modal" class="hidden fixed inset-0 z-50 bg-[#09051a]/70 backdrop-blur-lg flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 my-auto border border-white/25">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">📦 طلباتي ومتابعة الشحن</h3>
+                <button onclick="closeModal('orders-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+            </div>
+            <div id="my-orders-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <!-- 6. In-App Messages Modal -->
+    <div id="messages-modal" class="hidden fixed inset-0 z-50 bg-[#09051a]/70 backdrop-blur-lg flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 my-auto border border-white/25">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">💬 الرسائل المباشرة</h3>
+                <button onclick="closeModal('messages-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+            </div>
+
+            <div id="messages-feed" class="space-y-2.5 max-h-64 overflow-y-auto p-2.5 rounded-2xl bg-[#100929]/55 border border-white/15"></div>
+
+            <form onsubmit="handleSendMessage(event)" class="flex items-center gap-2">
+                <input id="msg-recipient" type="text" value="المالك / البائع" class="w-28 px-2.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-cyan-300 font-bold focus:outline-none">
+                <input id="msg-text-input" type="text" required placeholder="اكتب رسالتك هنا..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white focus:outline-none focus:border-pink-400">
+                <button type="submit" class="btn-magenta px-4 py-2.5 rounded-xl text-white font-extrabold text-xs cursor-pointer">إرسال</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. Notifications Center Modal -->
+    <div id="notifications-modal" class="hidden fixed inset-0 z-50 bg-[#09051a]/70 backdrop-blur-lg flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-4 my-auto border border-white/25">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">🔔 مركز الإشعارات</h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleSoundMute()" id="sound-mute-btn" class="px-2.5 py-1 rounded-xl bg-white/10 text-[11px] font-bold text-amber-300 cursor-pointer" title="كتم/تشغيل الصوت">🔊</button>
+                    <button onclick="markAllNotificationsRead()" class="text-[11px] text-cyan-300 hover:underline font-bold cursor-pointer">تحديد كمقروء</button>
+                    <button onclick="closeModal('notifications-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+                </div>
+            </div>
+            <div id="notifications-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- 8. User Account & Verification Modal -->
+    <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-[#09051a]/70 backdrop-blur-lg flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-4 my-auto border border-white/25">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">👤 حسابي والتوثيق</h3>
+                <button onclick="closeModal('profile-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+            </div>
+
+            <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/10 border border-white/15">
+                <img id="profile-modal-avatar" src="https://placehold.co/96x96/f59e0b/0f0a24?text=2004" alt="Profile" class="w-16 h-16 rounded-full object-cover border-2 border-amber-400">
+                <div class="space-y-1.5">
+                    <label class="inline-block px-3 py-1.5 rounded-xl bg-amber-400/25 text-amber-200 text-xs font-extrabold cursor-pointer hover:bg-amber-400/35">
+                        📷 تغيير صورة البروفايل
+                        <input type="file" accept="image/*" onchange="handleAvatarUpload(event)" class="hidden">
+                    </label>
+                    <div id="verification-status-badges" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+                </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-200 font-bold mb-1">الاسم المعروض</label>
+                    <input id="prof-name" type="text" placeholder="اسمك في المتجر" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-amber-400">
+                </div>
+
+                <!-- Email Verification -->
+                <div class="p-3 rounded-2xl bg-white/10 border border-white/15 space-y-2">
+                    <label class="block text-slate-200 font-bold">البريد الإلكتروني</label>
+                    <div class="flex gap-2">
+                        <input id="prof-email" type="email" placeholder="you@example.com" class="flex-1 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white">
+                        <button type="button" onclick="sendVerificationCode('email')" class="px-3 py-2 rounded-xl bg-cyan-500/30 text-cyan-200 font-bold shrink-0 cursor-pointer">إرسال كود</button>
+                    </div>
+                    <div id="email-verify-box" class="hidden flex gap-2 pt-1">
+                        <input id="email-code-input" type="text" maxlength="6" placeholder="أدخل الكود (6 أرقام)" class="flex-1 px-3 py-1.5 rounded-xl bg-[#100929]/70 border border-cyan-400/40 text-white">
+                        <button type="button" onclick="confirmVerificationCode('email')" class="px-3 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-black cursor-pointer">تأكيد</button>
+                    </div>
+                </div>
+
+                <!-- Phone Verification -->
+                <div class="p-3 rounded-2xl bg-white/10 border border-white/15 space-y-2">
+                    <label class="block text-slate-200 font-bold">رقم الهاتف</label>
+                    <div class="flex gap-2">
+                        <input id="prof-phone" type="tel" placeholder="+96550002004" class="flex-1 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white">
+                        <button type="button" onclick="sendVerificationCode('phone')" class="px-3 py-2 rounded-xl bg-cyan-500/30 text-cyan-200 font-bold shrink-0 cursor-pointer">إرسال كود</button>
+                    </div>
+                    <div id="phone-verify-box" class="hidden flex gap-2 pt-1">
+                        <input id="phone-code-input" type="text" maxlength="6" placeholder="أدخل الكود (6 أرقام)" class="flex-1 px-3 py-1.5 rounded-xl bg-[#100929]/70 border border-cyan-400/40 text-white">
+                        <button type="button" onclick="confirmVerificationCode('phone')" class="px-3 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-black cursor-pointer">تأكيد</button>
+                    </div>
+                </div>
+
+                <button onclick="saveUserProfile()" class="btn-magenta w-full py-3 rounded-2xl text-white font-black text-sm cursor-pointer">
+                    حفظ بيانات الحساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. Owner Control Panel Modal -->
+    <div id="owner-modal" class="hidden fixed inset-0 z-50 bg-[#09051a]/75 backdrop-blur-lg flex items-center justify-center p-3 overflow-y-auto">
+        <div class="glass-panel w-full max-w-xl rounded-3xl p-5 sm:p-6 space-y-4 my-auto border border-amber-400/40">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-amber-300">👑 لوحة تحكم المالك (2004)</h3>
+                <button onclick="closeModal('owner-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+            </div>
+
+            <!-- Owner Login Gate -->
+            <div id="owner-login-view" class="space-y-3">
+                <p class="text-xs text-slate-200">أدخل الرمز السري للمالك للوصول إلى المتصلين وإدارة الطلبات وتغيير كلمة السر وقاعدة البيانات السحابية.</p>
+                <form onsubmit="handleOwnerUnlock(event)" class="flex gap-2">
+                    <input id="owner-pin-input" type="password" required placeholder="الرمز السري (الافتراضي: 2004)" class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white focus:outline-none focus:border-amber-400">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-sm cursor-pointer">دخول</button>
+                </form>
+            </div>
+
+            <!-- Unlocked Owner Dashboard -->
+            <div id="owner-dashboard-view" class="hidden space-y-4 text-xs">
+                <!-- Live Online Users -->
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-black text-emerald-300">🟢 المتصلون حالياً في المتجر</span>
+                        <span id="owner-online-total" class="px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 font-bold">3</span>
+                    </div>
+                    <div id="owner-online-list" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Store Announcement Banner Editor -->
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 space-y-2">
+                    <span class="block font-black text-pink-300">📢 شريط إعلانات المتجر المتحرك</span>
+                    <div class="flex gap-2">
+                        <input id="announcement-input" type="text" placeholder="اكتب إعلاناً أو عرضاً ليظهر أعلى المتجر..." class="flex-1 px-3 py-2 rounded-xl bg-[#100929]/60 border border-white/20 text-white">
+                        <button onclick="saveAnnouncement()" class="px-3.5 py-2 rounded-xl bg-pink-500 text-white font-bold shrink-0 cursor-pointer">نشر</button>
+                    </div>
+                </div>
+
+                <!-- Orders Status Management -->
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 space-y-2">
+                    <span class="block font-black text-cyan-300">📦 إدارة الطلبات الواردة</span>
+                    <div id="owner-orders-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+                </div>
+
+                <!-- Firebase Cloud Database URL -->
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 space-y-2">
+                    <span class="block font-black text-violet-200">☁️ ربط قاعدة بيانات حقيقية (Firebase Realtime DB)</span>
+                    <div class="flex gap-2">
+                        <input id="firebase-url-input" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="flex-1 px-3 py-2 rounded-xl bg-[#100929]/60 border border-white/20 text-white">
+                        <button onclick="saveFirebaseUrl()" class="px-3.5 py-2 rounded-xl bg-violet-500 text-white font-bold shrink-0 cursor-pointer">ربط ومزامنة</button>
+                    </div>
+                </div>
+
+                <!-- Change Owner PIN / Password -->
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 space-y-2">
+                    <span class="block font-black text-amber-300">🔐 تغيير كلمة السر / الرمز السري للمالك</span>
+                    <div class="flex gap-2">
+                        <input id="new-owner-pin-input" type="password" placeholder="أدخل الرمز السري الجديد..." class="flex-1 px-3 py-2 rounded-xl bg-[#100929]/60 border border-white/20 text-white">
+                        <button onclick="changeOwnerPin()" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-black shrink-0 cursor-pointer">تحديث الرمز</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="lockOwnerPanel()" class="px-4 py-2 rounded-xl bg-rose-500/25 text-rose-200 font-bold cursor-pointer">🔒 قفل لوحة المالك</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==================== DATA & CATEGORIES ==================== */
+        const CATEGORIES = [
+            { id: 'all', ar: 'كل الأقسام', en: 'All', es: 'Todo', icon: '✨', gradient: 'from-violet-600/80 via-purple-600/75 to-indigo-700/80' },
+            { id: 'games', ar: 'ألعاب', en: 'Games', es: 'Juegos', icon: '🎮', gradient: 'from-indigo-500/80 via-violet-600/75 to-purple-800/80' },
+            { id: 'shoes', ar: 'أحذية', en: 'Shoes', es: 'Zapatos', icon: '👟', gradient: 'from-amber-500/80 via-orange-600/75 to-rose-700/80' },
+            { id: 'clothes', ar: 'ملابس', en: 'Clothes', es: 'Ropa', icon: '👕', gradient: 'from-pink-500/80 via-rose-600/75 to-fuchsia-800/80' },
+            { id: 'appliances', ar: 'أجهزة كهربائية', en: 'Appliances', es: 'Electrodomésticos', icon: '🔌', gradient: 'from-cyan-500/80 via-sky-600/75 to-blue-800/80' },
+            { id: 'electronics', ar: 'أجهزة إلكترونية', en: 'Electronics', es: 'Electrónica', icon: '💻', gradient: 'from-blue-500/80 via-indigo-600/75 to-slate-800/80' },
+            { id: 'phones', ar: 'هواتف', en: 'Phones', es: 'Teléfonos', icon: '📱', gradient: 'from-emerald-500/80 via-teal-600/75 to-cyan-800/80' },
+            { id: 'bags', ar: 'حقائب', en: 'Bags', es: 'Bolsos', icon: '👜', gradient: 'from-fuchsia-500/80 via-purple-600/75 to-pink-800/80' },
+            { id: 'cosmetics', ar: 'مستحضرات تجميل', en: 'Cosmetics', es: 'Cosméticos', icon: '💄', gradient: 'from-rose-400/80 via-pink-600/75 to-purple-800/80' },
+            { id: 'kids', ar: 'ملابس أطفال', en: 'Kids', es: 'Niños', icon: '🧸', gradient: 'from-yellow-500/80 via-amber-600/75 to-orange-700/80' }
+        ];
+
+        const I18N = {
+            ar: {
+                heroSubtitle: 'عالم الشباب • تسوّق وبيع',
+                heroTagline: 'اعرض منتجاتك واكتشف حاجات جديدة من ناس زيك.',
+                shopNowBtn: 'تسوّق الآن',
+                productsTitle: 'المنتجات',
+                addProductBtn: 'أضف منتج',
+                searchPlaceholder: 'ابحث عن منتج...',
+                syncReady: 'متصل بالسحابة',
+                sortNewest: 'الأحدث',
+                sortPriceAsc: 'السعر: الأقل',
+                sortPriceDesc: 'السعر: الأعلى',
+                addProductTitle: 'إضافة منتج جديد',
+                prodNameLabel: 'اسم المنتج',
+                prodPriceLabel: 'السعر ($)',
+                prodCatLabel: 'القسم',
+                prodPhoneLabel: 'رقم التواصل / واتساب',
+                prodCityLabel: 'المدينة / المنطقة',
+                prodImageLabel: 'صورة المنتج',
+                prodDescLabel: 'وصف المنتج',
+                prodMapLabel: 'موقع التسليم على الخريطة',
+                publishProductBtn: 'نشر المنتج الآن',
+                emptySection: 'لا توجد منتجات في هذا القسم بعد — كن أول من يضيف منتجاً!'
+            },
+            en: {
+                heroSubtitle: 'Youth World • Shop & Sell',
+                heroTagline: 'List your products and discover fresh finds from people like you.',
+                shopNowBtn: 'Shop Now',
+                productsTitle: 'Products',
+                addProductBtn: 'Add Product',
+                searchPlaceholder: 'Search products...',
+                syncReady: 'Cloud Synced',
+                sortNewest: 'Newest',
+                sortPriceAsc: 'Price: Low to High',
+                sortPriceDesc: 'Price: High to Low',
+                addProductTitle: 'Add New Product',
+                prodNameLabel: 'Product Title',
+                prodPriceLabel: 'Price ($)',
+                prodCatLabel: 'Category',
+                prodPhoneLabel: 'Phone / WhatsApp',
+                prodCityLabel: 'City / Area',
+                prodImageLabel: 'Product Photo',
+                prodDescLabel: 'Description',
+                prodMapLabel: 'Pickup Location on Map',
+                publishProductBtn: 'Publish Product',
+                emptySection: 'No products in this category yet — be the first to add one!'
+            },
+            es: {
+                heroSubtitle: 'Mundo Joven • Compra y Vende',
+                heroTagline: 'Publica tus productos y descubre novedades de gente como tú.',
+                shopNowBtn: 'Comprar Ahora',
+                productsTitle: 'Productos',
+                addProductBtn: 'Añadir Producto',
+                searchPlaceholder: 'Buscar productos...',
+                syncReady: 'Sincronizado',
+                sortNewest: 'Más reciente',
+                sortPriceAsc: 'Precio: Menor a mayor',
+                sortPriceDesc: 'Precio: Mayor a menor',
+                addProductTitle: 'Añadir Nuevo Producto',
+                prodNameLabel: 'Nombre del Producto',
+                prodPriceLabel: 'Precio ($)',
+                prodCatLabel: 'Categoría',
+                prodPhoneLabel: 'Teléfono / WhatsApp',
+                prodCityLabel: 'Ciudad / Zona',
+                prodImageLabel: 'Imagen del Producto',
+                prodDescLabel: 'Descripción',
+                prodMapLabel: 'Ubicación en el Mapa',
+                publishProductBtn: 'Publicar Producto',
+                emptySection: 'Aún no hay productos en esta sección — ¡sé el primero en publicar!'
+            }
+        };
+
+        const DEFAULT_PIN_HASH = '9c3e8b59467e892a8e36b5f5c6368265c96244b9044432d91746455201029370';
+
+        let state = {
+            lang: localStorage.getItem('s2004_lang') || 'ar',
+            selectedCategory: 'all',
+            searchQuery: '',
+            products: JSON.parse(localStorage.getItem('s2004_products') || '[]'),
+            cart: JSON.parse(localStorage.getItem('s2004_cart') || '[]'),
+            orders: JSON.parse(localStorage.getItem('s2004_orders') || '[]'),
+            messages: JSON.parse(localStorage.getItem('s2004_messages') || '[{"id":"m1","from":"فريق 2004","to":"أنت","text":"أهلاً بك في عالم الشباب 2004! يمكنك تصفح الأقسام التسعة أو إضافة منتجاتك فوراً.","time":"الآن"}]'),
+            notifications: JSON.parse(localStorage.getItem('s2004_notifs') || '[{"id":"n1","text":"مرحباً بك في متجر 2004!","time":"الآن","read":false}]'),
+            user: JSON.parse(localStorage.getItem('s2004_user') || '{"name":"زائر","email":"","phone":"","avatar":"https://placehold.co/96x96/f59e0b/0f0a24?text=2004","emailVerified":false,"phoneVerified":false}'),
+            ownerPinHash: localStorage.getItem('s2004_owner_pin') || DEFAULT_PIN_HASH,
+            ownerUnlocked: false,
+            firebaseUrl: localStorage.getItem('s2004_firebase_url') || '',
+            announcement: localStorage.getItem('s2004_announcement') || '',
+            soundMuted: localStorage.getItem('s2004_muted') === 'true',
+            pendingProductImg: '',
+            pendingProductCoords: { lat: 29.3759, lng: 47.9774 },
+            pendingCodes: { email: '', phone: '' }
+        };
+
+        let addMapInstance = null;
+        let addMarkerInstance = null;
+        let detailMapInstance = null;
+        let explorerMapInstance = null;
+
+        /* ==================== INITIALIZATION ==================== */
+        window.onload = function () {
+            initThreeBackground();
+            populateCategorySelect();
+            applyLanguage();
+            updateUserHeaderUI();
+            applyAnnouncementUI();
+            renderMarketplace();
+            updateBadges();
+
+            if (state.firebaseUrl) {
+                document.getElementById('firebase-url-input').value = state.firebaseUrl;
+                syncFromCloud();
+            }
+            document.getElementById('sound-mute-btn').textContent = state.soundMuted ? '🔇' : '🔊';
+        };
+
+        function persistAll() {
+            localStorage.setItem('s2004_products', JSON.stringify(state.products));
+            localStorage.setItem('s2004_cart', JSON.stringify(state.cart));
+            localStorage.setItem('s2004_orders', JSON.stringify(state.orders));
+            localStorage.setItem('s2004_messages', JSON.stringify(state.messages));
+            localStorage.setItem('s2004_notifs', JSON.stringify(state.notifications));
+            localStorage.setItem('s2004_user', JSON.stringify(state.user));
+            localStorage.setItem('s2004_owner_pin', state.ownerPinHash);
+            localStorage.setItem('s2004_announcement', state.announcement);
+        }
+
+        /* ==================== THREE.JS 3D AURORA GEOMETRY BACKDROP ==================== */
+        function initThreeBackground() {
+            try {
+                if (typeof THREE === 'undefined') return;
+                const canvas = document.getElementById('bg-canvas');
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+                camera.position.z = 30;
+
+                const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(window.innerWidth, window.innerHeight);
+
+                // Subtle Luminous Particles
+                const starCount = window.innerWidth < 640 ? 220 : 420;
+                const starGeo = new THREE.BufferGeometry();
+                const starPos = new Float32Array(starCount * 3);
+                for (let i = 0; i < starCount * 3; i += 3) {
+                    starPos[i] = (Math.random() - 0.5) * 95;
+                    starPos[i + 1] = (Math.random() - 0.5) * 95;
+                    starPos[i + 2] = (Math.random() - 0.5) * 60;
+                }
+                starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+                const starMat = new THREE.PointsMaterial({ color: 0xe0e7ff, size: 0.24, transparent: true, opacity: 0.72 });
+                const stars = new THREE.Points(starGeo, starMat);
+                scene.add(stars);
+
+                // Floating Wireframe & Translucent Geometric Polyhedrons
+                const shapes = [];
+                const geometries = [
+                    new THREE.IcosahedronGeometry(2.2, 0),
+                    new THREE.OctahedronGeometry(1.9, 0),
+                    new THREE.TorusKnotGeometry(1.3, 0.36, 48, 8)
+                ];
+                const colors = [0x8b5cf6, 0x22d3ee, 0xec4899, 0xf59e0b];
+
+                for (let i = 0; i < 6; i++) {
+                    const mat = new THREE.MeshBasicMaterial({
+                        color: colors[i % colors.length],
+                        wireframe: true,
+                        transparent: true,
+                        opacity: 0.18
+                    });
+                    const mesh = new THREE.Mesh(geometries[i % geometries.length], mat);
+                    mesh.position.set((Math.random() - 0.5) * 34, (Math.random() - 0.5) * 26, (Math.random() - 0.5) * 14);
+                    scene.add(mesh);
+                    shapes.push(mesh);
+                }
+
+                let targetX = 0;
+                let targetY = 0;
+                window.addEventListener('pointermove', (e) => {
+                    targetX = ((e.clientX / window.innerWidth) - 0.5) * 1.5;
+                    targetY = ((e.clientY / window.innerHeight) - 0.5) * 1.5;
+                }, { passive: true });
+
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    stars.rotation.y += 0.0006;
+                    stars.rotation.x += 0.0002;
+                    camera.position.x += (targetX - camera.position.x) * 0.03;
+                    camera.position.y += (-targetY - camera.position.y) * 0.03;
+                    camera.lookAt(scene.position);
+
+                    shapes.forEach((s, idx) => {
+                        s.rotation.x += 0.003 + idx * 0.0005;
+                        s.rotation.y += 0.004;
+                    });
+                    renderer.render(scene, camera);
+                }
+                animate();
+            } catch (err) {
+                // Fallback gracefully to CSS aurora backdrop
+            }
+        }
+
+        /* ==================== LANGUAGE & NAVIGATION ==================== */
+        function setLanguage(lang) {
+            state.lang = lang;
+            localStorage.setItem('s2004_lang', lang);
+            applyLanguage();
+            renderMarketplace();
+        }
+
+        function applyLanguage() {
+            const lang = state.lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+                const active = btn.getAttribute('data-lang-btn') === lang;
+                btn.className = active
+                    ? 'px-2.5 py-1 rounded-full transition cursor-pointer bg-cyan-500/25 text-cyan-300 font-extrabold'
+                    : 'px-2 py-1 rounded-full transition cursor-pointer text-slate-200 hover:text-white';
+            });
+
+            const dict = I18N[lang] || I18N.ar;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.placeholder = dict[key];
+            });
+
+            populateCategorySelect();
+        }
+
+        function scrollToProducts() {
+            document.getElementById('products-anchor')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectCategory(catId) {
+            state.selectedCategory = catId;
+            renderMarketplace();
+        }
+
+        function syncSearch(val) {
+            state.searchQuery = val;
+            const desktopInput = document.getElementById('search-input');
+            if (desktopInput) desktopInput.value = val;
+            renderMarketplace();
+        }
+
+        /* ==================== RENDERING MARKETPLACE ==================== */
+        function renderMarketplace() {
+            const desktopVal = document.getElementById('search-input')?.value || '';
+            if (desktopVal !== state.searchQuery && document.activeElement?.id === 'search-input') {
+                state.searchQuery = desktopVal;
+            }
+
+            renderCategoryCards();
+            renderCategorizedSections();
+        }
+
+        function renderCategoryCards() {
+            const row = document.getElementById('category-cards-row');
+            const lang = state.lang;
+            const countLabel = lang === 'ar' ? 'منتج' : (lang === 'es' ? 'prod.' : 'items');
+
+            row.innerHTML = CATEGORIES.map(cat => {
+                const count = cat.id === 'all'
+                    ? state.products.length
+                    : state.products.filter(p => p.category === cat.id).length;
+                const isActive = state.selectedCategory === cat.id;
+
+                return `
+                    <button onclick="selectCategory('${cat.id}')" class="cat-card ${isActive ? 'active' : ''} shrink-0 w-28 sm:w-32 rounded-3xl p-3.5 bg-gradient-to-br ${cat.gradient} border border-white/25 flex flex-col items-center justify-center text-center gap-1.5 shadow-lg cursor-pointer">
+                        <span class="text-2xl sm:text-3xl drop-shadow">${cat.icon}</span>
+                        <span class="text-xs sm:text-sm font-black text-white leading-tight">${cat[lang]}</span>
+                        <span class="text-[11px] font-bold text-white/90">${count} ${countLabel}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderCategorizedSections() {
+            const container = document.getElementById('categorized-sections-container');
+            const lang = state.lang;
+            const q = state.searchQuery.trim().toLowerCase();
+            const sortBy = document.getElementById('sort-select')?.value || 'newest';
+
+            let filteredProducts = state.products.filter(p => {
+                const matchCat = state.selectedCategory === 'all' || p.category === state.selectedCategory;
+                const matchQuery = !q || p.title.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q) || (p.city || '').toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+
+            if (sortBy === 'price-asc') {
+                filteredProducts = [...filteredProducts].sort((a, b) => Number(a.price) - Number(b.price));
+            } else if (sortBy === 'price-desc') {
+                filteredProducts = [...filteredProducts].sort((a, b) => Number(b.price) - Number(a.price));
+            }
+
+            document.getElementById('total-visible-count').textContent = filteredProducts.length;
+
+            const sectionsToRender = state.selectedCategory === 'all'
+                ? CATEGORIES.filter(c => c.id !== 'all')
+                : CATEGORIES.filter(c => c.id === state.selectedCategory);
+
+            container.innerHTML = sectionsToRender.map(cat => {
+                const items = filteredProducts.filter(p => p.category === cat.id);
+                const emptyText = I18N[lang].emptySection;
+
+                return `
+                    <div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-9 h-9 rounded-2xl bg-gradient-to-br ${cat.gradient} flex items-center justify-center text-lg shadow">${cat.icon}</span>
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-black text-white">${cat[lang]}</h3>
+                                    <span class="text-[11px] text-slate-200 font-semibold">${items.length} ${lang === 'ar' ? 'منتج متاح' : 'available'}</span>
+                                </div>
+                            </div>
+                            <button onclick="openAddProductModal('${cat.id}')" class="glass-pill px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold text-cyan-300 cursor-pointer">
+                                + ${I18N[lang].addProductBtn}
+                            </button>
+                        </div>
+
+                        ${items.length === 0 ? `
+                            <div class="rounded-2xl bg-white/5 border border-dashed border-white/20 py-6 px-4 text-center text-xs text-slate-200">
+                                ${emptyText}
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                                ${items.map(item => renderProductCard(item)).join('')}
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderProductCard(item) {
+            const fallbackImg = `https://placehold.co/400x300/241554/e0e7ff?text=${encodeURIComponent(item.title.slice(0, 14))}`;
+            return `
+                <div class="product-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div onclick="openProductDetails('${item.id}')" class="cursor-pointer">
+                        <div class="relative h-32 sm:h-36 bg-[#150d36] overflow-hidden">
+                            <img src="${item.image || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="${item.title}" class="w-full h-full object-cover">
+                            <span class="absolute top-2 start-2 px-2 py-0.5 rounded-lg bg-[#0f0a24]/75 backdrop-blur-md text-pink-300 font-black text-xs">$${Number(item.price).toFixed(2)}</span>
+                            ${item.city ? `<span class="absolute bottom-2 end-2 px-2 py-0.5 rounded-lg bg-[#0f0a24]/70 backdrop-blur-md text-cyan-200 font-bold text-[10px]">📍 ${item.city}</span>` : ''}
+                        </div>
+                        <div class="p-2.5 space-y-1">
+                            <h4 class="text-xs sm:text-sm font-extrabold text-white truncate">${item.title}</h4>
+                            <p class="text-[11px] text-slate-200 truncate flex items-center gap-1">
+                                <span>👤 ${item.sellerName || 'عضو 2004'}</span>
+                                ${item.sellerVerified ? '<span class="text-emerald-400 font-black">✔</span>' : ''}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-2.5 pb-2.5 flex items-center gap-1.5">
+                        <button onclick="addToCart('${item.id}')" class="btn-magenta flex-1 py-1.5 rounded-xl text-white font-extrabold text-[11px] cursor-pointer">
+                            🛒 أضف
+                        </button>
+                        <button onclick="openProductDetails('${item.id}')" class="glass-pill px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-cyan-300 cursor-pointer">
+                            التفاصيل
+                        </button>
+                        ${state.ownerUnlocked ? `
+                            <button onclick="deleteProduct('${item.id}')" class="px-2 py-1.5 rounded-xl bg-rose-500/30 text-rose-200 text-[11px] font-bold cursor-pointer" title="حذف">🗑️</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ==================== ADD & VIEW PRODUCTS ==================== */
+        function populateCategorySelect() {
+            const select = document.getElementById('prod-category');
+            if (!select) return;
+            const lang = state.lang;
+            select.innerHTML = CATEGORIES.filter(c => c.id !== 'all').map(c =>
+                `<option value="${c.id}">${c.icon} ${c[lang]}</option>`
+            ).join('');
+        }
+
+        function openAddProductModal(preselectedCat) {
+            if (preselectedCat && preselectedCat !== 'all') {
+                document.getElementById('prod-category').value = preselectedCat;
+            }
+            if (state.user.phone) {
+                document.getElementById('prod-phone').value = state.user.phone;
+            }
+            openModal('add-product-modal');
+            setTimeout(initAddProductMap, 120);
+        }
+
+        function initAddProductMap() {
+            if (typeof L === 'undefined') return;
+            const container = document.getElementById('add-product-map');
+            if (!addMapInstance) {
+                addMapInstance = L.map(container).setView([state.pendingProductCoords.lat, state.pendingProductCoords.lng], 12);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(addMapInstance);
+                addMarkerInstance = L.marker([state.pendingProductCoords.lat, state.pendingProductCoords.lng]).addTo(addMapInstance);
+                addMapInstance.on('click', (e) => {
+                    state.pendingProductCoords = { lat: e.latlng.lat, lng: e.latlng.lng };
+                    addMarkerInstance.setLatLng(e.latlng);
+                    document.getElementById('prod-coords-text').textContent = `${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`;
+                });
+            } else {
+                addMapInstance.invalidateSize();
+            }
+        }
+
+        function initExplorerMap() {
+            if (typeof L === 'undefined') return;
+            const container = document.getElementById('explorer-map');
+            if (explorerMapInstance) {
+                explorerMapInstance.remove();
+            }
+            explorerMapInstance = L.map(container).setView([29.3759, 47.9774], 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(explorerMapInstance);
+            state.products.forEach(p => {
+                const c = p.coords || { lat: 29.3759, lng: 47.9774 };
+                L.marker([c.lat, c.lng]).addTo(explorerMapInstance).bindPopup(`<b>${p.title}</b><br>$${Number(p.price).toFixed(2)}`);
+            });
+        }
+
+        function useCurrentGPSForProduct() {
+            if (!navigator.geolocation) return showToast('المتصفح لا يدعم تحديد الموقع.');
+            navigator.geolocation.getCurrentPosition(pos => {
+                const { latitude, longitude } = pos.coords;
+                state.pendingProductCoords = { lat: latitude, lng: longitude };
+                document.getElementById('prod-coords-text').textContent = `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+                if (addMapInstance && addMarkerInstance) {
+                    addMapInstance.setView([latitude, longitude], 14);
+                    addMarkerInstance.setLatLng([latitude, longitude]);
+                }
+                showToast('تم تحديد موقعك الحالي بنجاح 📍');
+            }, () => showToast('تعذر الوصول للموقع، يمكنك النقر مباشرة على الخريطة.'));
+        }
+
+        function previewProductImage(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            compressImage(file, 640, (dataUrl) => {
+                state.pendingProductImg = dataUrl;
+                document.getElementById('prod-image-preview').src = dataUrl;
+                document.getElementById('prod-image-preview-wrap').classList.remove('hidden');
+            });
+        }
+
+        function compressImage(file, maxSize, callback) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxSize || h > maxSize) {
+                        if (w > h) { h = Math.round(h * maxSize / w); w = maxSize; }
+                        else { w = Math.round(w * maxSize / h); h = maxSize; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', 0.78));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleAddProduct(e) {
+            e.preventDefault();
+            const title = document.getElementById('prod-title').value.trim();
+            const price = parseFloat(document.getElementById('prod-price').value) || 0;
+            const category = document.getElementById('prod-category').value;
+            const phone = document.getElementById('prod-phone').value.trim();
+            const city = document.getElementById('prod-city').value.trim();
+            const desc = document.getElementById('prod-desc').value.trim();
+
+            const newProd = {
+                id: 'prod_' + Date.now(),
+                title,
+                price,
+                category,
+                phone,
+                city,
+                desc,
+                image: state.pendingProductImg || `https://placehold.co/500x360/311068/f5d0fe?text=${encodeURIComponent(title.slice(0, 16))}`,
+                sellerName: state.user.name || 'عضو 2004',
+                sellerVerified: Boolean(state.user.emailVerified || state.user.phoneVerified),
+                coords: { ...state.pendingProductCoords },
+                createdAt: new Date().toISOString()
+            };
+
+            state.products.unshift(newProd);
+            state.pendingProductImg = '';
+            document.getElementById('add-product-form').reset();
+            document.getElementById('prod-image-preview-wrap').classList.add('hidden');
+
+            addNotification(`تم نشر منتجك "${title}" بنجاح! 🎉`);
+            persistAll();
+            pushToCloud();
+            renderMarketplace();
+            closeModal('add-product-modal');
+            showToast('تمت إضافة المنتج وحفظه بنجاح ✨');
+        }
+
+        function deleteProduct(id) {
+            state.products = state.products.filter(p => p.id !== id);
+            persistAll();
+            pushToCloud();
+            renderMarketplace();
+            showToast('تم حذف المنتج.');
+        }
+
+        function openProductDetails(id) {
+            const item = state.products.find(p => p.id === id);
+            if (!item) return;
+
+            const cat = CATEGORIES.find(c => c.id === item.category) || CATEGORIES[0];
+            document.getElementById('detail-cat-badge').textContent = `${cat.icon} ${cat[state.lang]}`;
+            document.getElementById('detail-img').src = item.image;
+            document.getElementById('detail-title').textContent = item.title;
+            document.getElementById('detail-seller').textContent = `البائع: ${item.sellerName} • 📞 ${item.phone}${item.city ? ' • 📍 ' + item.city : ''}`;
+            document.getElementById('detail-price').textContent = `$${Number(item.price).toFixed(2)}`;
+            document.getElementById('detail-desc').textContent = item.desc || 'منتج مميز متاح للتواصل والتوصيل عبر متجر 2004.';
+
+            const cleanPhone = (item.phone || '').replace(/[^0-9+]/g, '');
+            document.getElementById('detail-call-btn').href = `tel:${cleanPhone}`;
+            document.getElementById('detail-wa-btn').href = `https://wa.me/${cleanPhone.replace('+', '')}?text=${encodeURIComponent('مرحباً، بخصوص منتجك في 2004: ' + item.title)}`;
+
+            document.getElementById('detail-add-cart-btn').onclick = () => {
+                addToCart(item.id);
+                closeModal('product-details-modal');
+            };
+            document.getElementById('detail-msg-btn').onclick = () => {
+                closeModal('product-details-modal');
+                document.getElementById('msg-recipient').value = item.sellerName;
+                document.getElementById('msg-text-input').value = `مرحباً، هل "${item.title}" ما زال متاحاً؟`;
+                openModal('messages-modal');
+            };
+
+            openModal('product-details-modal');
+
+            setTimeout(() => {
+                if (typeof L === 'undefined') return;
+                const coords = item.coords || { lat: 29.3759, lng: 47.9774 };
+                if (detailMapInstance) {
+                    detailMapInstance.remove();
+                }
+                detailMapInstance = L.map('detail-product-map').setView([coords.lat, coords.lng], 13);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(detailMapInstance);
+                L.marker([coords.lat, coords.lng]).addTo(detailMapInstance).bindPopup(item.title).openPopup();
+            }, 140);
+        }
+
+        /* ==================== SHOPPING CART & ORDERS ==================== */
+        function addToCart(productId) {
+            const prod = state.products.find(p => p.id === productId);
+            if (!prod) return;
+            const existing = state.cart.find(c => c.id === productId);
+            if (existing) existing.qty += 1;
+            else state.cart.push({ id: prod.id, title: prod.title, price: Number(prod.price), image: prod.image, qty: 1 });
+
+            persistAll();
+            updateBadges();
+            showToast(`تمت إضافة "${prod.title}" إلى السلة 🛒`);
+        }
+
+        function changeCartQty(productId, delta) {
+            const idx = state.cart.findIndex(c => c.id === productId);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            persistAll();
+            updateBadges();
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-items-list');
+            if (state.cart.length === 0) {
+                list.innerHTML = `<p class="text-center text-xs text-slate-300 py-6">السلة فارغة حالياً.</p>`;
+                document.getElementById('cart-subtotal').textContent = '$0.00';
+                document.getElementById('cart-total').textContent = '$0.00';
+                return;
+            }
+
+            let sub = 0;
+            list.innerHTML = state.cart.map(item => {
+                sub += item.price * item.qty;
+                return `
+                    <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/10 border border-white/15">
+                        <img src="${item.image}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-xs font-extrabold text-white truncate">${item.title}</p>
+                            <p class="text-[11px] text-pink-300 font-bold">$${(item.price * item.qty).toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="changeCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white/15 font-black cursor-pointer">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="changeCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white/15 font-black cursor-pointer">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-subtotal').textContent = `$${sub.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `$${(sub + 3).toFixed(2)}`;
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            if (state.cart.length === 0) return showToast('أضف منتجات إلى السلة أولاً.');
+
+            const address = document.getElementById('checkout-address').value.trim();
+            const phone = document.getElementById('checkout-phone').value.trim();
+            const total = state.cart.reduce((acc, i) => acc + i.price * i.qty, 3);
+            const orderId = 'ORD-2004-' + Math.floor(1000 + Math.random() * 9000);
+
+            const order = {
+                id: orderId,
+                customer: state.user.name,
+                address,
+                phone,
+                items: [...state.cart],
+                total: total.toFixed(2),
+                status: 'قيد المراجعة',
+                date: new Date().toLocaleDateString('ar-EG')
+            };
+
+            state.orders.unshift(order);
+            state.cart = [];
+            persistAll();
+            pushToCloud();
+            updateBadges();
+            renderCart();
+            closeModal('cart-modal');
+            addNotification(`تم إنشاء طلبك بنجاح برقم ${orderId} 📦`);
+            showToast(`تم تأكيد الطلب ${orderId} 🎉`);
+        }
+
+        function renderOrders() {
+            const list = document.getElementById('my-orders-list');
+            if (state.orders.length === 0) {
+                list.innerHTML = `<p class="text-center text-xs text-slate-300 py-6">لا توجد طلبات مسجلة بعد.</p>`;
+                return;
+            }
+            list.innerHTML = state.orders.map(o => `
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 space-y-1.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-black text-cyan-300">${o.id}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-200 font-bold">${o.status}</span>
+                    </div>
+                    <p class="text-slate-200">العنوان: ${o.address} • 📞 ${o.phone}</p>
+                    <p class="font-extrabold text-pink-300">الإجمالي: $${o.total} (${o.items.length} أصناف)</p>
+                </div>
+            `).join('');
+        }
+
+        /* ==================== MESSAGES & NOTIFICATIONS ==================== */
+        function renderMessages() {
+            const feed = document.getElementById('messages-feed');
+            feed.innerHTML = state.messages.map(m => `
+                <div class="p-2.5 rounded-xl bg-white/10 border border-white/15 text-xs space-y-1">
+                    <div class="flex justify-between text-[11px]">
+                        <span class="font-extrabold text-cyan-300">${m.from} ➔ ${m.to}</span>
+                        <span class="text-slate-300">${m.time}</span>
+                    </div>
+                    <p class="text-white leading-relaxed">${m.text}</p>
+                </div>
+            `).join('');
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function handleSendMessage(e) {
+            e.preventDefault();
+            const to = document.getElementById('msg-recipient').value.trim() || 'البائع';
+            const text = document.getElementById('msg-text-input').value.trim();
+            if (!text) return;
+
+            state.messages.push({
+                id: 'm_' + Date.now(),
+                from: state.user.name,
+                to,
+                text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+
+            document.getElementById('msg-text-input').value = '';
+            persistAll();
+            pushToCloud();
+            renderMessages();
+            playNotificationChime();
+            showToast('تم إرسال الرسالة 💬');
+        }
+
+        function addNotification(text) {
+            state.notifications.unshift({
+                id: 'n_' + Date.now(),
+                text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                read: false
+            });
+            persistAll();
+            updateBadges();
+            playNotificationChime();
+        }
+
+        function renderNotifications() {
+            const list = document.getElementById('notifications-list');
+            if (state.notifications.length === 0) {
+                list.innerHTML = `<p class="text-center text-xs text-slate-300 py-5">لا توجد إشعارات جديدة.</p>`;
+                return;
+            }
+            list.innerHTML = state.notifications.map(n => `
+                <div class="p-3 rounded-2xl ${n.read ? 'bg-white/10' : 'bg-pink-500/20 border border-pink-400/35'} text-xs flex justify-between gap-2">
+                    <span class="text-white">${n.text}</span>
+                    <span class="text-[10px] text-slate-300 shrink-0">${n.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function markAllNotificationsRead() {
+            state.notifications.forEach(n => n.read = true);
+            persistAll();
+            updateBadges();
+            renderNotifications();
+        }
+
+        function toggleSoundMute() {
+            state.soundMuted = !state.soundMuted;
+            localStorage.setItem('s2004_muted', String(state.soundMuted));
+            document.getElementById('sound-mute-btn').textContent = state.soundMuted ? '🔇' : '🔊';
+        }
+
+        function playNotificationChime() {
+            if (state.soundMuted) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(660, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.14);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.26);
+            } catch (e) {}
+        }
+
+        /* ==================== USER PROFILE & VERIFICATION ==================== */
+        function updateUserHeaderUI() {
+            document.getElementById('header-avatar').src = state.user.avatar;
+            document.getElementById('profile-modal-avatar').src = state.user.avatar;
+            document.getElementById('header-username').textContent = state.user.name || 'زائر';
+            document.getElementById('prof-name').value = state.user.name || '';
+            document.getElementById('prof-email').value = state.user.email || '';
+            document.getElementById('prof-phone').value = state.user.phone || '';
+
+            const isVerified = state.user.emailVerified || state.user.phoneVerified;
+            document.getElementById('header-verified-icon').classList.toggle('hidden', !isVerified);
+
+            const badgesEl = document.getElementById('verification-status-badges');
+            badgesEl.innerHTML = `
+                <span class="px-2 py-0.5 rounded-full ${state.user.emailVerified ? 'bg-emerald-500/25 text-emerald-200' : 'bg-white/10 text-slate-300'}">
+                    ${state.user.emailVerified ? '✔ بريد موثق' : 'بريد غير موثق'}
+                </span>
+                <span class="px-2 py-0.5 rounded-full ${state.user.phoneVerified ? 'bg-emerald-500/25 text-emerald-200' : 'bg-white/10 text-slate-300'}">
+                    ${state.user.phoneVerified ? '✔ هاتف موثق' : 'هاتف غير موثق'}
+                </span>
+            `;
+        }
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            compressImage(file, 200, (dataUrl) => {
+                state.user.avatar = dataUrl;
+                persistAll();
+                updateUserHeaderUI();
+                showToast('تم تحديث صورة البروفايل 📸');
+            });
+        }
+
+        function sendVerificationCode(type) {
+            const val = document.getElementById(type === 'email' ? 'prof-email' : 'prof-phone').value.trim();
+            if (!val) return showToast('أدخل البيانات أولاً قبل إرسال الكود.');
+            const code = String(Math.floor(100000 + Math.random() * 900000));
+            state.pendingCodes[type] = code;
+            document.getElementById(`${type}-verify-box`).classList.remove('hidden');
+            showToast(`كود التحقق التجريبي الخاص بك هو: ${code}`);
+        }
+
+        function confirmVerificationCode(type) {
+            const entered = document.getElementById(`${type}-code-input`).value.trim();
+            if (entered && entered === state.pendingCodes[type]) {
+                if (type === 'email') state.user.emailVerified = true;
+                else state.user.phoneVerified = true;
+                document.getElementById(`${type}-verify-box`).classList.add('hidden');
+                persistAll();
+                updateUserHeaderUI();
+                showToast('تم توثيق الحساب بنجاح ✔');
+            } else {
+                showToast('الكود غير صحيح، حاول مرة أخرى.');
+            }
+        }
+
+        function saveUserProfile() {
+            state.user.name = document.getElementById('prof-name').value.trim() || 'عضو 2004';
+            state.user.email = document.getElementById('prof-email').value.trim();
+            state.user.phone = document.getElementById('prof-phone').value.trim();
+            persistAll();
+            updateUserHeaderUI();
+            closeModal('profile-modal');
+            showToast('تم حفظ بيانات الحساب بنجاح ✨');
+        }
+
+        /* ==================== OWNER PANEL & SHA-256 SECURITY ==================== */
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function openOwnerOrOnline() {
+            openModal('owner-modal');
+        }
+
+        async function handleOwnerUnlock(e) {
+            e.preventDefault();
+            const pin = document.getElementById('owner-pin-input').value;
+            const hashed = await sha256(pin);
+            if (hashed === state.ownerPinHash || (state.ownerPinHash === DEFAULT_PIN_HASH && pin === '2004')) {
+                state.ownerUnlocked = true;
+                document.getElementById('owner-pin-input').value = '';
+                document.getElementById('owner-login-view').classList.add('hidden');
+                document.getElementById('owner-dashboard-view').classList.remove('hidden');
+                document.getElementById('owner-active-dot').classList.remove('hidden');
+                renderOwnerDashboard();
+                renderMarketplace();
+                showToast('مرحباً بك أيها المالك 👑');
+            } else {
+                showToast('الرمز السري غير صحيح.');
+            }
+        }
+
+        function lockOwnerPanel() {
+            state.ownerUnlocked = false;
+            document.getElementById('owner-login-view').classList.remove('hidden');
+            document.getElementById('owner-dashboard-view').classList.add('hidden');
+            document.getElementById('owner-active-dot').classList.add('hidden');
+            renderMarketplace();
+            closeModal('owner-modal');
+            showToast('تم قفل وضع المالك 🔒');
+        }
+
+        async function changeOwnerPin() {
+            const newPin = document.getElementById('new-owner-pin-input').value.trim();
+            if (newPin.length < 4) return showToast('يجب أن يكون الرمز الجديد 4 أحرف/أرقام على الأقل.');
+            state.ownerPinHash = await sha256(newPin);
+            document.getElementById('new-owner-pin-input').value = '';
+            persistAll();
+            showToast('تم تحديث كلمة سر المالك وتشفيرها بنجاح 🔐');
+        }
+
+        function saveAnnouncement() {
+            const text = document.getElementById('announcement-input').value.trim();
+            state.announcement = text;
+            persistAll();
+            applyAnnouncementUI();
+            showToast(text ? 'تم نشر الإعلان أعلى المتجر 📢' : 'تم إخفاء الإعلان.');
+        }
+
+        function applyAnnouncementUI() {
+            const bar = document.getElementById('announcement-bar');
+            const textEl = document.getElementById('announcement-text');
+            const inputEl = document.getElementById('announcement-input');
+            if (inputEl) inputEl.value = state.announcement || '';
+            if (state.announcement) {
+                textEl.textContent = state.announcement;
+                bar.classList.remove('hidden');
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        function renderOwnerDashboard() {
+            const onlineUsers = [
+                { name: state.user.name + ' (أنت)', role: 'متصل الآن' },
+                { name: 'زائر شبابي #104', role: 'يتصفح الأقسام' },
+                { name: 'مشتري #209', role: 'يشاهد المنتجات' }
+            ];
+            document.getElementById('owner-online-total').textContent = onlineUsers.length;
+            document.getElementById('owner-online-list').innerHTML = onlineUsers.map(u => `
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-[11px] font-bold">
+                    ● ${u.name}
+                </span>
+            `).join('');
+
+            const ordersBox = document.getElementById('owner-orders-list');
+            if (state.orders.length === 0) {
+                ordersBox.innerHTML = `<p class="text-slate-300">لا توجد طلبات واردة حالياً.</p>`;
+            } else {
+                ordersBox.innerHTML = state.orders.map((o, idx) => `
+                    <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#100929]/50">
+                        <div>
+                            <p class="font-bold text-white">${o.id} - $${o.total}</p>
+                            <p class="text-[10px] text-slate-300">${o.customer} • ${o.phone}</p>
+                        </div>
+                        <select onchange="updateOrderStatus(${idx}, this.value)" class="px-2 py-1 rounded-lg bg-[#1b1142] border border-white/25 text-[11px] text-amber-300 font-bold">
+                            ${['قيد المراجعة', 'مؤكد', 'جاري التوصيل', 'مكتمل', 'ملغي'].map(st =>
+                                `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`
+                            ).join('')}
+                        </select>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function updateOrderStatus(idx, newStatus) {
+            if (!state.orders[idx]) return;
+            state.orders[idx].status = newStatus;
+            persistAll();
+            pushToCloud();
+            showToast(`تم تحديث حالة الطلب إلى: ${newStatus}`);
+        }
+
+        /* ==================== FIREBASE REALTIME DB SYNC ==================== */
+        function saveFirebaseUrl() {
+            const url = document.getElementById('firebase-url-input').value.trim().replace(/\/+$/, '');
+            state.firebaseUrl = url;
+            localStorage.setItem('s2004_firebase_url', url);
+            if (url) {
+                pushToCloud();
+                syncFromCloud();
+                showToast('تم ربط قاعدة البيانات السحابية بنجاح ☁️');
+            }
+        }
+
+        async function pushToCloud() {
+            if (!state.firebaseUrl) return;
+            try {
+                await fetch(`${state.firebaseUrl}/store2004.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        products: state.products,
+                        orders: state.orders,
+                        messages: state.messages
+                    })
+                });
+            } catch (e) {}
+        }
+
+        async function syncFromCloud() {
+            if (!state.firebaseUrl) return;
+            try {
+                const res = await fetch(`${state.firebaseUrl}/store2004.json`);
+                const data = await res.json();
+                if (data) {
+                    if (Array.isArray(data.products)) state.products = data.products;
+                    if (Array.isArray(data.orders)) state.orders = data.orders;
+                    if (Array.isArray(data.messages)) state.messages = data.messages;
+                    persistAll();
+                    renderMarketplace();
+                    updateBadges();
+                }
+            } catch (e) {}
+        }
+
+        /* ==================== MODALS, BADGES & TOASTS ==================== */
+        function openModal(id) {
+            if (id === 'cart-modal') renderCart();
+            if (id === 'orders-modal') renderOrders();
+            if (id === 'messages-modal') renderMessages();
+            if (id === 'notifications-modal') renderNotifications();
+            if (id === 'profile-modal') updateUserHeaderUI();
+            if (id === 'owner-modal' && state.ownerUnlocked) renderOwnerDashboard();
+            document.getElementById(id)?.classList.remove('hidden');
+            if (id === 'map-explorer-modal') setTimeout(initExplorerMap, 120);
+        }
+
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+        }
+
+        function updateBadges() {
+            const cartQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cart-count-badge').textContent = cartQty;
+
+            const unreadNotifs = state.notifications.filter(n => !n.read).length;
+            const notifBadge = document.getElementById('notif-unread-badge');
+            notifBadge.textContent = unreadNotifs;
+            notifBadge.classList.toggle('hidden', unreadNotifs === 0);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'glass-panel px-4 py-3 rounded-2xl text-xs font-extrabold text-white border border-pink-400/45 shadow-xl transition-all duration-300';
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
